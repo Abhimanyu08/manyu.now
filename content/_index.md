@@ -32,6 +32,7 @@ aside:
           Kit Langton,
           Marcin Wichary,
           Robert Heaton,
+          Aaron Swartz,
         ]
     - title: Things to gift me
       description: If you ever find yourself thinking “Wow, I don’t know how to thank this guy for helping me with X, how would I ever repay him”, worry not — here are the things you can gift to offload that emotional debt.
