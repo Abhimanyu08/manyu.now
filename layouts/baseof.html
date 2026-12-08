@@ -9,6 +9,8 @@
   <meta charset="utf-8" />
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {{- /* Browser chrome and safe-area color: keep in step with --background in global.css */}}
+  <meta name="theme-color" content="#faf0d2" />
   {{- /* Branch previews and `hugo server` build in a non-production
     environment: keep them out of search engines. */}}
   {{ if not hugo.IsProduction }}<meta name="robots" content="noindex, nofollow" />{{ end }}
