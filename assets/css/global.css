@@ -27,7 +27,10 @@
 
 :root {
     /* Color */
-    --background: oklch(95.5% 0.041 91.7);
+    /* Hex, not oklch: some iOS browsers (Quiche) read the page background
+       through script to color the safe areas, and fall back to white when
+       it comes back as oklch(). Same color as oklch(95.5% 0.041 91.7). */
+    --background: #faf0d2;
     --accent: oklch(62.5% 0.248 25);
     --text: oklch(38.7% 0 0);
 
