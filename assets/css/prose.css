@@ -10,8 +10,9 @@
 /* HEADINGS
    Line height and margins only; face and size come from global.css. */
 
+/* h2 is 24px text: 24px leading would set its wrapped lines solid */
 :where(.prose) :where(h2) {
-    line-height: var(--leading-tight);
+    line-height: var(--leading-body);
     margin-top: var(--spacing-12);
     margin-bottom: var(--spacing-6);
 }
@@ -29,7 +30,8 @@
 
 /* LISTS
    Bulleted list from the design: a 16px bullet column, an 8px gap to the text,
-   and 8px between items. Long items wrap under the text, not under the bullet. */
+   and 8px between items. Long items wrap under the text, not under the bullet.
+   Items keep the body's 32px leading, so a wrapped item reads like a paragraph. */
 
 :where(.prose) ul,
 :where(.prose) ol {
@@ -46,7 +48,6 @@
 :where(.prose) li {
     position: relative;
     padding-left: calc(var(--spacing-4) + var(--spacing-2));
-    line-height: var(--leading-tight);
 }
 
 :where(.prose) ul > li::before {

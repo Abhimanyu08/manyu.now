@@ -323,6 +323,11 @@ pre:last-child {
     margin: 0;
 }
 
+/* Sidebar lists are short names, set tighter than article lists */
+.sidebar-group-body li {
+    line-height: var(--leading-tight);
+}
+
 /* FEED (Stream): an intro, then one prose article per entry */
 
 .feed {
