@@ -1,0 +1,51 @@
+{{- /*
+  Every Markdown link goes through this hook, in content and in strings passed
+  through .RenderString (like the sidebar lists).
+
+  A link whose title is "popup" opens a preview of the linked page on hover:
+
+    [Henrik Karlsson](/heroes/henrik-karlsson "popup")
+
+  The destination can be the page's content path (/writing/speed) or its URL
+  (/speed/). The hook renders the link to the page's URL, with the page's title
+  and summary in a data-preview attribute, which assets/js/preview.js shows on
+  hover. On touch screens the script does nothing and the link just opens the
+  page. The summary is everything above <!--more--> in the linked page.
+
+  Keep popup links out of summaries: a summary that links back to a page whose
+  own summary links to it is a loop, and the build times out.
+
+  All other links render as plain links, as they would without this hook.
+*/ -}}
+{{- $target := false -}}
+{{- $fragment := "" -}}
+{{- if eq .Title "popup" -}}
+  {{- $u := urls.Parse .Destination -}}
+  {{- if not $u.IsAbs -}}
+    {{- $fragment = $u.Fragment -}}
+    {{- with .PageInner.GetPage $u.Path -}}
+      {{- $target = . -}}
+    {{- else -}}
+      {{- /* Not a content path, so try it as a URL */ -}}
+      {{- $url := printf "%s/" (strings.TrimSuffix "/" $u.Path) -}}
+      {{- with where site.Pages "RelPermalink" $url -}}
+        {{- $target = index . 0 -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $target -}}
+    {{- warnf "%s: popup link to %q does not point to a page on this site" .PageInner.String .Destination -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $target -}}
+  {{- /* The preview goes in an attribute, escaped, rather than in a <template>:
+       block HTML here would make .RenderString wrap sidebar items in <p>. */ -}}
+  {{- $preview := printf `<p class="preview-title">%s</p><div class="prose">%s</div>` ($target.Title | htmlEscape) $target.Summary -}}
+  {{- if $target.Truncated -}}
+    {{- $preview = printf `%s<a class="preview-more" href="%s">Read more</a>` $preview $target.RelPermalink -}}
+  {{- end -}}
+<a href="{{ $target.RelPermalink }}{{ with $fragment }}#{{ . }}{{ end }}" data-preview="{{ $preview }}">{{ .Text }}</a>
+{{- else -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }}{{ if ne . "popup" }} title="{{ . }}"{{ end }}{{ end }}>{{ .Text }}</a>
+{{- end -}}

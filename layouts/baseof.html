@@ -32,6 +32,9 @@
   {{ end }} {{ with resources.Get "css/prose.css" | minify | fingerprint }}
   <link rel="stylesheet" type="text/css" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" />
   {{ end }}
+  {{ with resources.Get "js/preview.js" | minify | fingerprint }}
+  <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{ end }}
   <script defer src="/_v/v.js"></script>
 </head>
 
@@ -53,7 +56,7 @@
     <div class="columns">
       {{ block "main" . }}{{ end }}
       {{ block "aside" . }}
-      {{ with .Params.aside }}{{ partial "aside.html" . }}{{ end }}
+      {{ partial "aside.html" . }}
       {{ end }}
     </div>
   </main>
