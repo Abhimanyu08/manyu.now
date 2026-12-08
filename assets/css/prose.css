@@ -103,6 +103,28 @@ blockquote {
     background: #dddddd;
     padding: 1px 3px;
 }
+
+/* Code blocks keep their lines as written and scroll sideways inside the
+   article rather than stretching it. Highlighted blocks get their colors
+   from Hugo as inline styles; this background is for blocks with no language. */
+:where(.prose) pre {
+    overflow-x: auto;
+    padding: var(--spacing-4);
+    background-color: #eeeeee;
+    border-radius: var(--radius);
+}
+
+/* Hugo wraps highlighted blocks in div.highlight, so space the wrapper,
+   not the pre inside it */
+:where(.prose) :where(pre, .highlight):not(:last-child) {
+    margin-bottom: var(--leading-body);
+}
+
+/* The inline-code chip doesn't belong inside a block */
+:where(.prose) pre code {
+    background: none;
+    padding: 0;
+}
 :where(.prose) .portrait {
     float: right;
     width: 35%;

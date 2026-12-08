@@ -21,8 +21,7 @@ Each of these should be styled according to where it leads:
 - A popup link to [a post by its content path](/writing/speed "popup"), which previews the post on hover.
 - A popup link to [a post by its URL](/keyboard/ "popup"), which should work the same way.
 - An email link to [someone@example.com](mailto:someone@example.com).
-
-<!--- A bare autolinked URL: <https://example.com/a/very/long/path/that/might/not/wrap/nicely/at/narrow/widths>.-->
+- A bare autolinked URL: <https://example.com/a/very/long/path/that/might/not/wrap/nicely/at/narrow/widths>.
 
 A link in the middle of a sentence, like [this one](/keyboard/), shows whether the underline offset and color sit well within running text, and whether [a link that runs long enough to break across two lines](https://gohugo.io/documentation/) keeps its underline intact.
 
@@ -108,7 +107,7 @@ Leading
 >
 > > A quote nested inside it.
 
-<!--## Code
+## Code
 
 Inline code like `const x = 42;` should sit on the baseline without throwing off the line height, even when it contains `a_rather_long_identifier_name`.
 
@@ -137,7 +136,6 @@ A block with no language set:
 plain preformatted text
     with indentation preserved
 ```
--->
 
 ## Tables
 
@@ -186,7 +184,7 @@ Numbers and symbols: 0123456789, 1/2, 100%, $42.00, #hashtag, @mention, & ampers
 
 A very long word that might overflow narrow screens: Pneumonoultramicroscopicsilicovolcanoconiosis.
 
-<!--A long unbroken string: aVeryLongCamelCaseIdentifierThatHasNoSpacesAndMightBreakTheLayoutOnMobile.-->
+A long unbroken string: aVeryLongCamelCaseIdentifierThatHasNoSpacesAndMightBreakTheLayoutOnMobile.
 
 A single-sentence paragraph.
 
