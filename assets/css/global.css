@@ -124,6 +124,13 @@ p {
 
 /* BASE */
 
+/* The root's own background, not only the body's: iPhone Safari fills the
+   safe areas above and below the page from it, and shows white without it.
+   baseof.html repeats the color as a theme-color meta, in hex. */
+html {
+    background: var(--background);
+}
+
 body {
     background: var(--background);
     color: var(--text);
