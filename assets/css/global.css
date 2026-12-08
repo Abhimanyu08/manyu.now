@@ -204,6 +204,10 @@ a[href^="mailto"]::after {
     flex-basis: 48%;
     flex-grow: 0;
     flex-shrink: 0;
+    /* A flex item is never narrower than its longest unbreakable line unless
+       told so: without this, a long word, URL or line of code widens the
+       article past its column and the page scrolls sideways. */
+    min-width: 0;
 }
 
 nav {
