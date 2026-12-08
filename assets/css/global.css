@@ -162,28 +162,34 @@ a:hover {
     background-color: oklch(from var(--accent) l c h / 0.2);
 }
 
-a[href^="http"]:not([href*="manyu.now"])::after {
-    content: "";
+/* LINK MARKERS
+   The icon after an external, mail or popup link is drawn in the padding of
+   an invisible combining character (U+034F), not in an empty inline-block.
+   A line can break on either side of an inline-block, which left the icon
+   alone at the start of a line, or the punctuation after the link alone on
+   the next one. A combining character joins the link's last letter, and no
+   line breaks inside a letter, not even under overflow-wrap: anywhere. */
+
+a[href^="http"]:not([href*="manyu.now"])::after,
+a[href^="mailto"]::after,
+a[data-preview]::after {
+    content: "\034F";
+    padding-inline-start: var(--spacing-1);
     background-color: currentColor;
-    display: inline-block;
-    width: 0.7em;
-    height: 0.7em;
-    mask-image: var(--external-link-icon);
-    mask-size: contain;
+    mask-position: right center;
     mask-repeat: no-repeat;
-    margin-inline-start: var(--spacing-1);
+}
+
+a[href^="http"]:not([href*="manyu.now"])::after {
+    padding-inline-end: 0.7em;
+    mask-image: var(--external-link-icon);
+    mask-size: 0.7em 0.7em;
 }
 
 a[href^="mailto"]::after {
-    content: "";
-    background-color: currentColor;
-    display: inline-block;
-    width: 1.1cap;
-    height: 1.1cap;
+    padding-inline-end: 1.1cap;
     mask-image: var(--mail-link-icon);
-    mask-size: contain;
-    mask-repeat: no-repeat;
-    margin-inline-start: var(--spacing-1);
+    mask-size: 1.1cap 1.1cap;
 }
 
 /* LAYOUT */
@@ -392,16 +398,13 @@ pre:last-child {
 /* POPUP LINKS
    A Markdown link titled "popup" previews its page on hover; see
    layouts/_markup/render-link.html and assets/js/preview.js.
-   The square after the link marks it as having a preview. */
+   The square after the link marks it as having a preview; it is drawn like
+   the other link markers (see LINK MARKERS). */
 
 a[data-preview]::after {
-    content: "";
-    display: inline-block;
-    width: 0.4em;
-    height: 0.4em;
-    margin-inline-start: var(--spacing-1);
-    vertical-align: 0.15em;
-    background-color: currentColor;
+    padding-inline-end: 0.4em;
+    mask-image: linear-gradient(black, black);
+    mask-size: 0.4em 0.4em;
     opacity: 0.5;
 }
 
