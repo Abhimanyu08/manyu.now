@@ -18,6 +18,8 @@ Each of these should be styled according to where it leads:
 - An anchor link that [jumps to the code section](#code) on this page.
 - An external link to [the Hugo documentation](https://gohugo.io/documentation/).
 - An absolute link to [this same site](https://manyu.now/writing/), which should look internal.
+- A popup link to [a post by its content path](/writing/speed "popup"), which previews the post on hover.
+- A popup link to [a post by its URL](/keyboard/ "popup"), which should work the same way.
 - An email link to [someone@example.com](mailto:someone@example.com).
 
 <!--- A bare autolinked URL: <https://example.com/a/very/long/path/that/might/not/wrap/nicely/at/narrow/widths>.-->

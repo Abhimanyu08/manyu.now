@@ -1,3 +1,6 @@
+{{- /* Takes the page, so its Markdown strings render through the page's
+     render hooks (layouts/_markup), the way its content does. */ -}}
+{{ with .Params.aside }}
 <aside class="sidebar">
   <h2>{{ .title }}</h2>
   <div class="sidebar-groups">
@@ -5,12 +8,13 @@
     <section class="sidebar-group">
       <h3>{{ .title }}</h3>
       <div class="sidebar-group-body prose">
-        {{ with .description }}<p>{{ . | markdownify }}</p>{{ end }}
+        {{ with .description }}<p>{{ $.RenderString . }}</p>{{ end }}
         {{ with .items }}
-        <ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+        <ul>{{ range . }}<li>{{ $.RenderString . }}</li>{{ end }}</ul>
         {{ end }}
       </div>
     </section>
     {{ end }}
   </div>
 </aside>
+{{ end }}
