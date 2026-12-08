@@ -131,13 +131,17 @@ body {
     font-size: var(--body);
     line-height: var(--leading-body);
     min-height: 100dvh;
-    padding: var(--spacing-32);
+    /* 128px on wide screens (1280px and up), shrinking with the window */
+    padding: clamp(var(--spacing-6), 10vw, var(--spacing-32));
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
 a {
     color: var(--accent);
+    /* A bare URL as link text is one long word: let it break so it can't
+       push the page wider than a phone screen */
+    overflow-wrap: anywhere;
     text-decoration: none;
     text-underline-offset: 2px;
     background-color: oklch(from var(--accent) l c h / 0.05);
@@ -425,4 +429,60 @@ a[data-preview]::after {
 
 .preview-more {
     align-self: flex-start;
+}
+
+/* RESPONSIVE
+   Breakpoints: below 1024px the two columns stack, since each would be
+   narrower than a comfortable line of 20px text; below 600px is a phone. */
+
+@media (max-width: 1023px) {
+    nav,
+    .columns {
+        width: 100%;
+        max-width: var(--content-width);
+    }
+
+    /* Article first, then the sidebar, each a full-width block. Baseline
+       alignment means nothing in a column and would stop them stretching. */
+    .columns {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--spacing-16);
+    }
+
+    .columns > * {
+        flex-basis: auto;
+    }
+
+    .page-meta {
+        width: 100%;
+    }
+}
+
+@media (max-width: 599px) {
+    body {
+        padding: var(--spacing-8) var(--spacing-6);
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: var(--spacing-2) var(--spacing-4);
+        margin-bottom: var(--spacing-12);
+    }
+
+    .sidebar-groups {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* No room for title, leader line and date on one line: the date goes
+       under the title and the line is dropped */
+    .page-list .leader-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-1);
+    }
+
+    .page-list .leader-row::before {
+        display: none;
+    }
 }
