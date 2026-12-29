@@ -17,18 +17,18 @@
 
   <link rel="icon" href="/icon.png" type="image/png" />
 
-  <meta property="og:url" content="{{ .Site.BaseURL }}" />
+  <meta property="og:url" content="{{ .Permalink }}" />
   <meta property="og:title" content="{{ .Title }}" />
   <meta property="og:description" content="{{ if .Description }}{{ .Description }}
     {{ else }} {{ .Site.Params.description }}{{ end }}" />
-  <meta property="og:image" content="{{ .Site.BaseURL }}og-image.png" />
+  <meta property="og:image" content="{{ .Site.BaseURL }}og.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:creator" content="{{ .Site.Params.Author.twitter}}" />
   <meta name="twitter:title" content="{{ .Title }}" />
   <meta name="twitter:description" content="{{ if .Description }}{{ .Description }}
     {{ else }} {{ .Site.Params.description }}{{ end }}" />
-  <meta name="twitter:image" content="{{ .Site.BaseURL }}og-image.png" />
+  <meta name="twitter:image" content="{{ .Site.BaseURL }}og.png" />
 
   <link rel="alternate" type="application/rss+xml" title="RSS Feed for {{ .Site.Title }}." href="/index.xml" />
 
